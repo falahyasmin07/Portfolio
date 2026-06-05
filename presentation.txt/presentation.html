@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon Portfolio</title>
+    <link rel="stylesheet" href="portolio.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <h1>Mon Portfolio</h1>
+            <ul>
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#competences">Mes compétences</a></li>
+                <li><a href="#certifications">Mes certifications</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#veille-technologique">Veille technologique</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h2>FALAH YASMIN</h2>
+        <p>BTS SIO OPTION SLAM</p>
+    </section>
+
+    <section id="about" class="about">
+        <h2>À propos</h2>
+        <p>
+            Je suis étudiante en 1ère année BTS SIO (option SLAM). 
+            J'étudie sur les logiciels et le développement des sites. Je conçois des projets web simples, efficaces et innovants.
+        </p>
+    </section>
+
+    <section id="competences" class="competences">
+        <h2>Mes compétences</h2>
+        <section class="skills">
+            <div class="skill">
+                <span>HTML</span>
+                <div class="skill-bar">
+                    <div class="skill-level html"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>CSS</span>
+                <div class="skill-bar">
+                    <div class="skill-level css"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>JavaScript</span>
+                <div class="skill-bar">
+                    <div class="skill-level js"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>SQL</span>
+                <div class="skill-bar">
+                    <div class="skill-level sql"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>PHP</span>
+                <div class="skill-bar">
+                    <div class="skill-level php"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>C#</span>
+                <div class="skill-bar">
+                    <div class="skill-level csharp"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="outils">
+            <h3>Outils</h3>
+            <div class="outils-grid">
+                <div class="outil-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" alt="Visual Studio" />
+                    <span>Visual Studio</span>
+                </div>
+                <div class="outil-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="Visual Studio Code" />
+                    <span>VS Code</span>
+                </div>
+                <div class="outil-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="icon-invert" />
+                    <span>GitHub</span>
+                </div>
+                <div class="outil-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg" alt="GitLab" />
+                    <span>GitLab</span>
+                </div>
+                <div class="outil-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="phpMyAdmin" />
+                    <span>phpMyAdmin</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="certifications" class="certifications">
+        <h2>Mes certifications</h2>
+        <div class="cert-grid">
+
+            <div class="cert-card">
+                <div class="cert-badge">🎓</div>
+                <div class="cert-name">Certification Claude</div>
+                <div class="cert-org">Anthropic</div>
+                <span class="cert-date">Mai 2026</span>
+                <br>
+                <a href="./certifications/html-css.pdf" target="_blank" class="cert-link">Voir le certificat</a>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-badge">🎓</div>
+                <div class="cert-name">Certification Code Claude</div>
+                <div class="cert-org">Anthropic</div>
+                <span class="cert-date">Mai 2026</span>
+                <br>
+                <a href="./certifications/code-claude.pdf" target="_blank" class="cert-link">Voir le certificat</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>Mes projets</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>Jeu de devinette</h3>
+                <p>Application HTML/CSS développée avec VS Code</p>
+                <a href="./devine.html" target="_blank">Voir</a>
+            </div>
+            <div class="project-card">
+                <h3>E-commerce</h3>
+                <p>Application SQL développée avec PHPMYADMIN</p>
+                <a href="https://github.com/falahyasmin07/mon-e-commerce.git" target="_blank">Voir</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Interface graphique</h3>
+                <p>Application C# développée avec Visual Studio</p>
+                <a href="https://github.com/falahyasmin07/Interface-graphique" target="_blank">Voir</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="veille-technologique" class="veille-technologique">
+        <h2>Veille technologique</h2>
+        <a href="veilletechno.html" target="_blank" class="veille-link">
+            L'IA générative impacte la productivité des développeurs web
+        </a>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <form>
+            <input type="text" placeholder="Votre nom">
+            <input type="email" placeholder="Votre email">
+            <textarea placeholder="Votre message"></textarea>
+            <button type="submit">Envoyer</button>
+        </form>
+    </section>
+
+    <section>
+        <a href="./CV.pdf" download class="btn-cv">Télécharger mon CV</a>
+    </section>
+
+    <footer class="footer">
+        <p>Contactez-moi :</p>
+        <div class="footer-links">
+            <a href="https://mail.google.com" target="_blank">Email</a>
+            <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+        </div>
+        <p>&copy; 2026 Mon Portfolio</p>
+    </footer>
+
+</body>
+</html>
