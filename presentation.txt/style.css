@@ -1,0 +1,143 @@
+:root {
+  --page: #f2ecec;        /* fond de la page : brun très foncé */
+  --card: #2b1d17;        /* carte : brun charbon */
+  --card-border: #c9792b; /* bordure : cuivre */
+  --flamme: #ffb347;      /* ambre clair (titre, accents) */
+  --orange: #ff5a1f;      /* orange flamme (fin du dégradé) */
+  --texte: #f3e3cf;       /* crème */
+  --texte-doux: #d6b48a;  /* sable */
+  --champ: #120b08;       /* fond des champs */
+  --wood: #d9a95b;        /* bois de l'allumette */
+  --head: #e0402f;        /* tête rouge */
+  --gone: #4a3a31;        /* allumette retirée */
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--texte);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* La carte centrale */
+main {
+  width: min(640px, calc(100% - 32px));
+  margin: 32px auto 48px;
+  padding: 36px 28px 40px;
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow:
+    0 0 22px rgba(255, 140, 40, 0.40),
+    0 0 70px rgba(224, 64, 47, 0.25);
+}
+
+/* Titre lumineux couleur flamme */
+h1 {
+  margin: 8px 0 12px;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--flamme);
+  text-shadow: 0 0 8px rgba(255, 179, 71, 0.9), 0 0 22px rgba(255, 90, 31, 0.6);
+}
+.sub { margin: 0 0 24px; color: var(--texte); }
+
+/* Les blocs deviennent de simples sections dans la carte */
+.panel { background: transparent; border: none; padding: 0; margin-bottom: 26px; }
+
+/* Réglages */
+.setup { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; color: var(--texte-doux); }
+
+select, input[type=number] {
+  font: inherit;
+  padding: 11px 12px;
+  color: var(--texte);
+  background: var(--champ);
+  border: 2px solid var(--flamme);
+  border-radius: 8px;
+  outline: none;
+}
+select:focus, input:focus { box-shadow: 0 0 12px rgba(255, 179, 71, 0.75); }
+
+/* Boutons en dégradé ambre → orange flamme */
+button {
+  font: inherit;
+  cursor: pointer;
+  padding: 12px 24px;
+  color: #1a0f0a;
+  background: linear-gradient(135deg, var(--flamme), var(--orange));
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 16px rgba(255, 140, 40, 0.45);
+  transition: transform .15s, box-shadow .15s;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 24px rgba(255, 140, 40, 0.85); }
+button:focus-visible { outline: 3px solid #fff3d6; outline-offset: 3px; }
+button:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
+
+/* Statut de la partie */
+.status { margin: 0 0 12px; min-height: 1.8em; font-size: 1.15rem; font-weight: 700; color: #fff3e0; }
+.count { font-weight: 400; font-size: .95rem; color: var(--texte-doux); }
+.win { color: var(--flamme); text-shadow: 0 0 10px rgba(255, 179, 71, 0.8); }
+
+/* Les allumettes */
+.board { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 20px 8px; min-height: 130px; }
+.m {
+  position: relative;
+  width: 9px; height: 90px;
+  border-radius: 3px;
+  background: var(--wood);
+  transition: background .3s, transform .3s, opacity .3s;
+}
+.m::before {
+  content: "";
+  position: absolute; top: -4px; left: -2px;
+  width: 13px; height: 14px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--head);
+  box-shadow: 0 0 8px rgba(255, 90, 31, 0.9);
+}
+.m.gone { background: var(--gone); opacity: .5; transform: translateY(10px) rotate(8deg); }
+.m.gone::before { background: var(--gone); box-shadow: none; }
+
+.actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.actions button { min-width: 120px; }
+
+/* Historique */
+.panel strong { color: var(--texte-doux); }
+ul.log {
+  list-style: none; padding: 0; margin: 8px 0 0;
+  max-height: 180px; overflow-y: auto;
+  font-size: .92rem; color: var(--texte); text-align: left;
+}
+ul.log li { padding: 4px 0; border-bottom: 1px solid rgba(255, 230, 200, 0.14); }
+
+@media (prefers-reduced-motion: reduce) {
+  .m, button { transition: none; }
+}
+/* BOUTON */
+.btn-retour {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 12px 24px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  color: #000000;
+  background: linear-gradient(135deg, #12f0ff, #8a3ee0);
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.btn-retour:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.8);
+}

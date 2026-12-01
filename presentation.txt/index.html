@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le jeu des allumettes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Le jeu des allumettes</h1>
+  <p class="sub">Retirez 1, 2 ou 3 allumettes à tour de rôle. Celui qui prend la dernière gagne.</p>
+
+  <section class="panel">
+    <div class="setup">
+      <label>Mode de jeu
+        <select id="mode">
+          <option value="FACILE">Mode facile</option>
+          <option value="IA">Mode difficile</option>
+          <option value="JVJ">Joueur contre joueur</option>
+        </select>
+      </label>
+      <label>Allumettes au départ
+        <input id="nbInit" type="number" min="5" max="50" value="17">
+      </label>
+      <label>Qui commence ?
+        <select id="premier">
+          <option value="0">Moi (ou joueur 1)</option>
+          <option value="1">L’adversaire (ou joueur 2)</option>
+        </select>
+      </label>
+    </div>
+    <p style="margin:14px 0 0"><button id="start">Nouvelle partie</button></p>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <p class="status" id="status">Choisissez vos réglages puis lancez une partie.</p>
+    <div class="board" id="board" aria-label="Allumettes restantes"></div>
+    <div class="actions" id="actions"></div>
+  </section>
+
+  <section class="panel">
+    <strong>Historique</strong>
+    <ul class="log" id="log"></ul>
+  </section>
+</main>
+<a href="presentation.html" class="btn-retour"> Retour au portfolio</a>
+<script src="script.js"></script>
+</body>
+</html>
